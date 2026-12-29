@@ -3,14 +3,17 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mainResultContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8F9FF">
+    android:background="?android:attr/colorBackground"
+    tools:context=".ResultActivity">
 
+    <!-- Header background -->
     <View
         android:id="@+id/headerBg"
         android:layout_width="match_parent"
-        android:layout_height="260dp"
+        android:layout_height="250dp"
         android:background="@drawable/result_header_gradient"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -18,20 +21,21 @@
         android:id="@+id/tvCongrats"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="28dp"
         android:text="Quiz Completed!"
         android:textColor="#FFFFFF"
         android:textSize="22sp"
-        android:fontFamily="sans-serif-medium"
+        android:fontFamily="sans-serif-bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <!-- Circular Progress Container -->
     <FrameLayout
         android:id="@+id/scoreContainer"
-        android:layout_width="120dp"
-        android:layout_height="120dp"
-        android:layout_marginTop="16dp"
+        android:layout_width="110dp"
+        android:layout_height="110dp"
+        android:layout_marginTop="14dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvCongrats">
@@ -42,7 +46,7 @@
             android:layout_height="match_parent"
             android:progress="80"
             app:indicatorColor="#FFFFFF"
-            app:indicatorSize="120dp"
+            app:indicatorSize="110dp"
             app:trackColor="#40FFFFFF"
             app:trackCornerRadius="10dp"
             app:trackThickness="10dp" />
@@ -60,8 +64,8 @@
                 android:layout_height="wrap_content"
                 android:text="8/10"
                 android:textColor="#FFFFFF"
-                android:textSize="28sp"
-                android:textStyle="bold" />
+                android:textSize="26sp"
+                android:fontFamily="sans-serif-bold" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -73,6 +77,35 @@
         </LinearLayout>
     </FrameLayout>
 
+    <!-- Time taken badge -->
+    <TextView
+        android:id="@+id/tvTimeTaken"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="⏱ Total Time: 02:45"
+        android:textColor="#E8E0F5"
+        android:textSize="13sp"
+        android:fontFamily="sans-serif-medium"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/scoreContainer" />
+
+    <!-- Review Label -->
+    <TextView
+        android:id="@+id/tvReviewLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="16dp"
+        android:text="Question Review &amp; Solutions"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="16sp"
+        android:fontFamily="sans-serif-bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/headerBg" />
+
+    <!-- Review List -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvReview"
         android:layout_width="match_parent"
@@ -81,19 +114,21 @@
         android:layout_marginBottom="8dp"
         android:paddingHorizontal="16dp"
         android:clipToPadding="false"
-        app:layout_constraintTop_toBottomOf="@+id/headerBg"
+        app:layout_constraintTop_toBottomOf="@+id/tvReviewLabel"
         app:layout_constraintBottom_toTopOf="@+id/btnHome" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnHome"
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:layout_marginHorizontal="24dp"
+        android:layout_marginHorizontal="20dp"
         android:layout_marginBottom="16dp"
-        android:backgroundTint="#6200EE"
-        android:text="BACK TO HOME"
-        android:textColor="@color/white"
-        app:cornerRadius="12dp"
+        android:backgroundTint="?attr/colorPrimary"
+        android:text="BACK TO DASHBOARD"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp"
+        android:fontFamily="sans-serif-bold"
+        app:cornerRadius="16dp"
         app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

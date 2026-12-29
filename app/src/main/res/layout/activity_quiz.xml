@@ -1,246 +1,295 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mainQuizContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8F9FE"
-    android:fillViewport="true">
+    android:background="?android:attr/colorBackground"
+    tools:context=".QuizActivity">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <!-- Header bar -->
+    <LinearLayout
+        android:id="@+id/topBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="24dp">
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="8dp"
+        app:layout_constraintTop_toTopOf="parent">
 
-        <com.google.android.material.progressindicator.LinearProgressIndicator
-            android:id="@+id/quizProgress"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:progress="30"
-            app:indicatorColor="#6200EE"
-            app:trackColor="#E0E0E0"
-            app:trackCornerRadius="8dp"
-            app:trackThickness="8dp"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@drawable/bg_glass_chip"
+            android:backgroundTint="?attr/colorSurfaceVariant"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:padding="8dp"
+            android:src="@drawable/ic_back"
+            app:tint="?attr/colorOnSurface"
+            android:contentDescription="Back" />
 
         <TextView
-            android:id="@+id/tvQuestionCount"
+            android:id="@+id/tvQuizTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
+            android:text="Practice Quiz"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="18sp"
+            android:fontFamily="sans-serif-bold"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <!-- Timer pill -->
+        <LinearLayout
+            android:id="@+id/timerPill"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Question 03/10"
-            android:textColor="#757575"
-            android:textStyle="bold"
-            app:layout_constraintTop_toBottomOf="@id/quizProgress"
-            app:layout_constraintStart_toStartOf="parent" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_stat_strip"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="6dp"
+            android:layout_marginEnd="8dp">
 
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/questionCard"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            app:cardCornerRadius="24dp"
-            app:cardElevation="0dp"
-            app:strokeWidth="1dp"
-            app:strokeColor="#E0E0E0"
-            android:background="@color/white"
-            app:layout_constraintTop_toBottomOf="@id/tvQuestionCount">
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:src="@drawable/ic_timer"
+                app:tint="?attr/colorPrimary"
+                android:contentDescription="Timer Icon" />
 
             <TextView
-                android:id="@+id/tvQuestionText"
-                android:layout_width="match_parent"
+                android:id="@+id/tvTimer"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:padding="32dp"
-                android:text="What is the time complexity of a Binary Search algorithm?"
-                android:textColor="#1A1A1A"
-                android:background="@color/white"
-                android:textSize="20sp"
-                android:fontFamily="sans-serif-medium"
-                android:lineSpacingExtra="4dp"/>
-        </com.google.android.material.card.MaterialCardView>
-
-        <LinearLayout
-            android:id="@+id/optionsContainer"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:orientation="vertical"
-            app:layout_constraintTop_toBottomOf="@id/questionCard">
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/optionCard1"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:rippleColor="#D1C4E9"
-                app:strokeColor="#6200EE"
-                app:strokeWidth="2dp">
-                <TextView
-                    android:id="@+id/tvOption1"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="18dp"
-                    android:text="O(log n)"
-                    android:textColor="#6200EE"
-                    android:textStyle="bold"
-                    android:textSize="16sp"/>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/optionCard2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="0dp">
-
-                <TextView
-                    android:id="@+id/tvOption2"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="18dp"
-                    android:text="O(n)"
-                    android:textColor="#424242"
-                    android:textSize="16sp" />
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/optionCard3"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:rippleColor="#D1C4E9"
-                app:strokeColor="#6200EE"
-                app:strokeWidth="2dp">
-                <TextView
-                    android:id="@+id/tvOption3"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="18dp"
-                    android:text="O(log n)"
-                    android:textColor="#6200EE"
-                    android:textStyle="bold"
-                    android:textSize="16sp"/>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/optionCard4"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="0dp">
-
-                <TextView
-                    android:id="@+id/tvOption4"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="18dp"
-                    android:text="O(n)"
-                    android:textColor="#424242"
-                    android:textSize="16sp" />
-            </com.google.android.material.card.MaterialCardView>
-
+                android:layout_marginStart="4dp"
+                android:text="00:00"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="13sp"
+                android:fontFamily="sans-serif-bold" />
         </LinearLayout>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnNext"
+        <!-- Bookmark button -->
+        <ImageView
+            android:id="@+id/btnBookmark"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@drawable/bg_glass_chip"
+            android:backgroundTint="?attr/colorSurfaceVariant"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:padding="9dp"
+            android:src="@drawable/ic_bookmark"
+            app:tint="?attr/colorOnSurfaceVariant"
+            android:contentDescription="Bookmark Question" />
+    </LinearLayout>
+
+    <!-- Linear Progress Indicator -->
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/quizProgress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="4dp"
+        android:progress="10"
+        app:indicatorColor="?attr/colorPrimary"
+        app:trackColor="?attr/colorSurfaceVariant"
+        app:trackCornerRadius="6dp"
+        app:trackThickness="6dp"
+        app:layout_constraintTop_toBottomOf="@id/topBar" />
+
+    <!-- Scrollable content for Question & Options -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingBottom="16dp"
+        app:layout_constraintBottom_toTopOf="@id/btnNext"
+        app:layout_constraintTop_toBottomOf="@id/quizProgress">
+
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:layout_marginTop="32dp"
-            android:text="Next Question"
-            android:textColor="@color/white"
-            android:textSize="16sp"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            app:cornerRadius="16dp"
-            android:backgroundTint="#6200EE"
-            app:layout_constraintTop_toBottomOf="@id/optionsContainer"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:layout_marginBottom="24dp"/>
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="16dp">
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
-</ScrollView>
+            <TextView
+                android:id="@+id/tvQuestionCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Question 01/10"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="13sp"
+                android:fontFamily="sans-serif-medium" />
 
+            <!-- Question Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/questionCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="?attr/colorSurface"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:strokeColor="?attr/colorOutline"
+                app:strokeWidth="0.5dp">
 
-    <!--<?xml version="1.0" encoding="utf-8"?>-->
-<!--<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"-->
-<!--    android:layout_width="match_parent"-->
-<!--    android:layout_height="match_parent"-->
-<!--    android:orientation="vertical"-->
-<!--    android:padding="20dp"-->
-<!--    android:background="#F5F5F5">-->
+                <TextView
+                    android:id="@+id/tvQuestionText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="24dp"
+                    android:text="Loading Question..."
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="17sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:lineSpacingExtra="4dp" />
+            </com.google.android.material.card.MaterialCardView>
 
-<!--    <TextView-->
-<!--        android:id="@+id/tvQuestionCount"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="Question: 1/10"-->
-<!--        android:textSize="16sp"-->
-<!--        android:layout_marginBottom="10dp"/>-->
+            <!-- Options Container -->
+            <LinearLayout
+                android:id="@+id/optionsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:orientation="vertical">
 
-<!--    <androidx.cardview.widget.CardView-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_marginBottom="20dp"-->
-<!--        app:cardCornerRadius="12dp"-->
-<!--        xmlns:app="http://schemas.android.com/apk/res-auto">-->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/optionCard1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:cardBackgroundColor="?attr/colorSurface"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="1dp"
+                    app:strokeColor="?attr/colorOutline"
+                    app:strokeWidth="0.5dp">
 
-<!--        <TextView-->
-<!--            android:id="@+id/tvQuestionText"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:padding="20dp"-->
-<!--            android:text="Loading Question..."-->
-<!--            android:textSize="20sp"-->
-<!--            android:textStyle="bold"-->
-<!--            android:textColor="#212121"/>-->
-<!--    </androidx.cardview.widget.CardView>-->
+                    <TextView
+                        android:id="@+id/tvOption1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="16dp"
+                        android:text="Option 1"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="15sp" />
+                </com.google.android.material.card.MaterialCardView>
 
-<!--    <RadioGroup-->
-<!--        android:id="@+id/rgOptions"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content">-->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/optionCard2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:cardBackgroundColor="?attr/colorSurface"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="1dp"
+                    app:strokeColor="?attr/colorOutline"
+                    app:strokeWidth="0.5dp">
 
-<!--        <RadioButton android:id="@+id/rbOption1"-->
-<!--            android:layout_width="match_parent" android:layout_height="wrap_content"-->
-<!--            android:text="Option A" android:padding="12dp" android:textSize="16sp"-->
-<!--            android:background="@android:color/white" android:layout_marginBottom="8dp"/>-->
+                    <TextView
+                        android:id="@+id/tvOption2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="16dp"
+                        android:text="Option 2"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="15sp" />
+                </com.google.android.material.card.MaterialCardView>
 
-<!--        <RadioButton android:id="@+id/rbOption2"-->
-<!--            android:layout_width="match_parent" android:layout_height="wrap_content"-->
-<!--            android:text="Option B" android:padding="12dp" android:textSize="16sp"-->
-<!--            android:background="@android:color/white" android:layout_marginBottom="8dp"/>-->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/optionCard3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:cardBackgroundColor="?attr/colorSurface"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="1dp"
+                    app:strokeColor="?attr/colorOutline"
+                    app:strokeWidth="0.5dp">
 
-<!--        <RadioButton android:id="@+id/rbOption3"-->
-<!--            android:layout_width="match_parent" android:layout_height="wrap_content"-->
-<!--            android:text="Option C" android:padding="12dp" android:textSize="16sp"-->
-<!--            android:background="@android:color/white" android:layout_marginBottom="8dp"/>-->
+                    <TextView
+                        android:id="@+id/tvOption3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="16dp"
+                        android:text="Option 3"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="15sp" />
+                </com.google.android.material.card.MaterialCardView>
 
-<!--        <RadioButton android:id="@+id/rbOption4"-->
-<!--            android:layout_width="match_parent" android:layout_height="wrap_content"-->
-<!--            android:text="Option D" android:padding="12dp" android:textSize="16sp"-->
-<!--            android:background="@android:color/white" android:layout_marginBottom="8dp"/>-->
-<!--    </RadioGroup>-->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/optionCard4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:cardBackgroundColor="?attr/colorSurface"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="1dp"
+                    app:strokeColor="?attr/colorOutline"
+                    app:strokeWidth="0.5dp">
 
-<!--    <Button-->
-<!--        android:id="@+id/btnNext"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="NEXT"-->
-<!--        android:layout_marginTop="20dp"-->
-<!--        android:backgroundTint="#2196F3"-->
-<!--        android:textColor="#FFFFFF"/>-->
+                    <TextView
+                        android:id="@+id/tvOption4"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="16dp"
+                        android:text="Option 4"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="15sp" />
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
 
-<!--</LinearLayout>-->
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Next / Submit Button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnNext"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="12dp"
+        android:text="Next Question"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:fontFamily="sans-serif-bold"
+        app:cornerRadius="16dp"
+        android:backgroundTint="?attr/colorPrimary"
+        app:layout_constraintBottom_toTopOf="@id/adView" />
+
+    <!-- Ad Banner anchored at bottom -->
+    <com.google.android.gms.ads.AdView
+        android:id="@+id/adView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:adSize="BANNER"
+        app:adUnitId="ca-app-pub-7444288956494441/5318270540"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

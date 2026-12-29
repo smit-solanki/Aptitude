@@ -6,6 +6,8 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.ArrayList;
 import java.util.List;
 
 public class TopicAdapter extends RecyclerView.Adapter<TopicAdapter.ViewHolder> {
@@ -18,7 +20,7 @@ public class TopicAdapter extends RecyclerView.Adapter<TopicAdapter.ViewHolder> 
     }
 
     public TopicAdapter(List<Topic> topics, OnItemClickListener listener) {
-        this.topics = topics;
+        this.topics = new ArrayList<>(topics);
         this.listener = listener;
     }
 
@@ -41,11 +43,16 @@ public class TopicAdapter extends RecyclerView.Adapter<TopicAdapter.ViewHolder> 
         return topics.size();
     }
 
+    public void filterList(List<Topic> filteredList) {
+        this.topics = new ArrayList<>(filteredList);
+        notifyDataSetChanged();
+    }
+
     public static class ViewHolder extends RecyclerView.ViewHolder {
         TextView topicName;
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
-            topicName = itemView.findViewById(R.id.textViewTopicName);
+            topicName = itemView.findViewById(R.id.topicTitleText);
         }
     }
 }

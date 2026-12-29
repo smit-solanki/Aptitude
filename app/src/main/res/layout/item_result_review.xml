@@ -4,23 +4,25 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="12dp"
+    android:layout_marginHorizontal="4dp"
     android:layout_marginVertical="6dp"
+    app:cardBackgroundColor="?attr/colorSurface"
     app:cardCornerRadius="16dp"
     app:cardElevation="2dp"
-    app:strokeWidth="0dp">
+    app:strokeColor="?attr/colorOutline"
+    app:strokeWidth="0.5dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/white"
         android:orientation="horizontal">
 
+        <!-- Status Indicator Strip -->
         <View
             android:id="@+id/viewStatusStrip"
             android:layout_width="6dp"
             android:layout_height="match_parent"
-            android:background="#4CAF50" />
+            android:background="@color/color_correct" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -29,49 +31,90 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <TextView
-                android:id="@+id/tvResQuestion"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-medium"
-                android:text="Which planet is known as the Red Planet?"
-                android:textColor="#1A1A1A"
-                android:textSize="16sp" />
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/tvResQuestion"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Question text"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="15sp" />
+
+                <ImageView
+                    android:id="@+id/btnItemBookmark"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_bookmark"
+                    app:tint="?attr/colorOnSurfaceVariant"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Bookmark" />
+            </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="10dp"
                 android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/tvResUserAns"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Your Answer: Mars"
-                    android:textColor="#616161"
-                    android:textSize="13sp" />
+                    android:text="Your Answer: Option A"
+                    android:textColor="@color/color_incorrect"
+                    android:textSize="13sp"
+                    android:fontFamily="sans-serif-medium" />
 
                 <TextView
                     android:id="@+id/tvResCorrectAns"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Correct Answer: Mars"
-                    android:textColor="#4CAF50"
+                    android:text="Correct Answer: Option D"
+                    android:textColor="@color/color_correct"
                     android:textSize="13sp"
-                    android:textStyle="bold" />
+                    android:fontFamily="sans-serif-bold" />
             </LinearLayout>
+
+            <!-- Step-by-Step Explanation Container -->
+            <LinearLayout
+                android:id="@+id/explanationContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="?attr/colorSurfaceVariant"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="💡 Explanation:"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="12sp"
+                    android:fontFamily="sans-serif-bold" />
+
+                <TextView
+                    android:id="@+id/tvResExplanation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Explanation text..."
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="12sp"
+                    android:lineSpacingExtra="2dp" />
+            </LinearLayout>
+
         </LinearLayout>
-
-<!--        <ImageView-->
-<!--            android:id="@+id/ivStatusIcon"-->
-<!--            android:layout_width="28dp"-->
-<!--            android:layout_height="28dp"-->
-<!--            android:layout_gravity="center"-->
-<!--            android:layout_marginEnd="16dp"-->
-<!--            android:src="@drawable/ic_check_circle"-->
-<!--            app:tint="#4CAF50" />-->
-
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -1,31 +1,37 @@
 package com.smit.frenzyaptitude;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
-import android.view.WindowManager;
+import android.os.Looper;
+
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class SplashActivity extends AppCompatActivity {
 
+    private static final String PREFS_NAME = "app_prefs";
+    private static final String KEY_ONBOARDING_DONE = "onboarding_done";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        // Optional: Make it full screen
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,
-                WindowManager.LayoutParams.FLAG_FULLSCREEN);
-
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_splash);
 
-        // Delay for 2 seconds
-        new Handler().postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                Intent intent = new Intent(SplashActivity.this, DashboardActivity.class);
-                startActivity(intent);
-                finish(); // Destroy SplashActivity so user can't go back to it
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+            boolean onboardingDone = prefs.getBoolean(KEY_ONBOARDING_DONE, false);
+
+            Intent intent;
+            if (!onboardingDone) {
+                intent = new Intent(SplashActivity.this, OnboardingActivity.class);
+            } else {
+                intent = new Intent(SplashActivity.this, DashboardActivity.class);
             }
-        }, 2000); // 2000 milliseconds = 2 seconds
+            startActivity(intent);
+            finish();
+        }, 1800);
     }
 }
