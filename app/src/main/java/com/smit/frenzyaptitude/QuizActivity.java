@@ -181,17 +181,25 @@ public class QuizActivity extends AppCompatActivity {
 
         MaterialCardView selected = getCardByNum(optionNum);
         if (selected != null) {
-            selected.setStrokeColor(ColorStateList.valueOf(Color.parseColor("#5B3FD1")));
-            selected.setStrokeWidth(6);
+            selected.setScaleX(0.96f);
+            selected.setScaleY(0.96f);
+            selected.animate().scaleX(1.0f).scaleY(1.0f).setDuration(120).start();
+            selected.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
+
             boolean isNight = (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
-            selected.setCardBackgroundColor(isNight ? Color.parseColor("#37237E") : Color.parseColor("#EFEBFC"));
+            int primaryColor = isNight ? Color.parseColor("#60A5FA") : Color.parseColor("#3B82F6");
+            int selectedBg = isNight ? Color.parseColor("#1E3A8A") : Color.parseColor("#EFF6FF");
+
+            selected.setStrokeColor(ColorStateList.valueOf(primaryColor));
+            selected.setStrokeWidth(6);
+            selected.setCardBackgroundColor(selectedBg);
         }
     }
 
     private void resetCardStyles() {
         boolean isNight = (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
-        int defaultBg = isNight ? Color.parseColor("#1C1A27") : Color.WHITE;
-        int strokeColor = isNight ? Color.parseColor("#49454F") : Color.parseColor("#E0E0E0");
+        int defaultBg = isNight ? Color.parseColor("#1E293B") : Color.WHITE;
+        int strokeColor = isNight ? Color.parseColor("#475569") : Color.parseColor("#CBD5E1");
 
         MaterialCardView[] cards = {card1, card2, card3, card4};
         for (MaterialCardView c : cards) {

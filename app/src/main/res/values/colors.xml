@@ -4,62 +4,70 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Professional Palette - Light Theme (Slate & Indigo) -->
-    <color name="md_theme_light_primary">#4F46E5</color>
+    <!-- Professional Palette - Light Theme (Logo Inspired: Electric Blue & Amber) -->
+    <color name="md_theme_light_primary">#2563EB</color>
     <color name="md_theme_light_onPrimary">#FFFFFF</color>
-    <color name="md_theme_light_primaryContainer">#EEF2FF</color>
-    <color name="md_theme_light_onPrimaryContainer">#312E81</color>
-    <color name="md_theme_light_secondary">#10B981</color>
+    <color name="md_theme_light_primaryContainer">#EFF6FF</color>
+    <color name="md_theme_light_onPrimaryContainer">#1E3A8A</color>
+    <color name="md_theme_light_secondary">#D97706</color>
     <color name="md_theme_light_onSecondary">#FFFFFF</color>
-    <color name="md_theme_light_secondaryContainer">#D1FAE5</color>
-    <color name="md_theme_light_onSecondaryContainer">#065F46</color>
-    <color name="md_theme_light_tertiary">#0EA5E9</color>
+    <color name="md_theme_light_secondaryContainer">#FEF3C7</color>
+    <color name="md_theme_light_onSecondaryContainer">#78350F</color>
+    <color name="md_theme_light_tertiary">#E11D48</color>
     <color name="md_theme_light_onTertiary">#FFFFFF</color>
-    <color name="md_theme_light_tertiaryContainer">#E0F2FE</color>
-    <color name="md_theme_light_onTertiaryContainer">#0369A1</color>
-    <color name="md_theme_light_error">#EF4444</color>
+    <color name="md_theme_light_tertiaryContainer">#FFE4E6</color>
+    <color name="md_theme_light_onTertiaryContainer">#881337</color>
+    <color name="md_theme_light_error">#DC2626</color>
     <color name="md_theme_light_onError">#FFFFFF</color>
     <color name="md_theme_light_errorContainer">#FEE2E2</color>
-    <color name="md_theme_light_onErrorContainer">#991B1B</color>
+    <color name="md_theme_light_onErrorContainer">#7F1D1D</color>
     <color name="md_theme_light_background">#F8FAFC</color>
     <color name="md_theme_light_onBackground">#0F172A</color>
     <color name="md_theme_light_surface">#FFFFFF</color>
     <color name="md_theme_light_onSurface">#0F172A</color>
     <color name="md_theme_light_surfaceVariant">#F1F5F9</color>
-    <color name="md_theme_light_onSurfaceVariant">#475569</color>
-    <color name="md_theme_light_outline">#E2E8F0</color>
+    <color name="md_theme_light_onSurfaceVariant">#334155</color>
+    <color name="md_theme_light_outline">#CBD5E1</color>
 
-    <!-- Professional Palette - Dark Theme (Deep Slate & Vibrant Indigo) -->
-    <color name="md_theme_dark_primary">#818CF8</color>
+    <!-- Professional Palette - Dark Theme (Midnight Navy & Glowing Gold) -->
+    <color name="md_theme_dark_primary">#60A5FA</color>
     <color name="md_theme_dark_onPrimary">#1E1B4B</color>
-    <color name="md_theme_dark_primaryContainer">#3730A3</color>
-    <color name="md_theme_dark_onPrimaryContainer">#E0E7FF</color>
-    <color name="md_theme_dark_secondary">#34D399</color>
-    <color name="md_theme_dark_onSecondary">#064E3B</color>
-    <color name="md_theme_dark_secondaryContainer">#065F46</color>
-    <color name="md_theme_dark_onSecondaryContainer">#A7F3D0</color>
-    <color name="md_theme_dark_tertiary">#38BDF8</color>
-    <color name="md_theme_dark_onTertiary">#0C4A6E</color>
-    <color name="md_theme_dark_tertiaryContainer">#0369A1</color>
-    <color name="md_theme_dark_onTertiaryContainer">#BAE6FD</color>
+    <color name="md_theme_dark_primaryContainer">#1E3A8A</color>
+    <color name="md_theme_dark_onPrimaryContainer">#DBEAFE</color>
+    <color name="md_theme_dark_secondary">#FBBF24</color>
+    <color name="md_theme_dark_onSecondary">#78350F</color>
+    <color name="md_theme_dark_secondaryContainer">#78350F</color>
+    <color name="md_theme_dark_onSecondaryContainer">#FEF3C7</color>
+    <color name="md_theme_dark_tertiary">#FB7185</color>
+    <color name="md_theme_dark_onTertiary">#881337</color>
+    <color name="md_theme_dark_tertiaryContainer">#881337</color>
+    <color name="md_theme_dark_onTertiaryContainer">#FFE4E6</color>
     <color name="md_theme_dark_error">#F87171</color>
     <color name="md_theme_dark_onError">#7F1D1D</color>
-    <color name="md_theme_dark_errorContainer">#991B1B</color>
+    <color name="md_theme_dark_errorContainer">#7F1D1D</color>
     <color name="md_theme_dark_onErrorContainer">#FEE2E2</color>
     <color name="md_theme_dark_background">#0F172A</color>
     <color name="md_theme_dark_onBackground">#F8FAFC</color>
     <color name="md_theme_dark_surface">#1E293B</color>
     <color name="md_theme_dark_onSurface">#F8FAFC</color>
     <color name="md_theme_dark_surfaceVariant">#334155</color>
-    <color name="md_theme_dark_onSurfaceVariant">#CBD5E1</color>
-    <color name="md_theme_dark_outline">#475569</color>
+    <color name="md_theme_dark_onSurfaceVariant">#E2E8F0</color>
+    <color name="md_theme_dark_outline">#64748B</color>
 
-    <!-- Functional Colors -->
+    <!-- Icon Card Badge Backgrounds (Light Default) -->
+    <color name="icon_bg_orange">#FFF3E0</color>
+    <color name="icon_bg_teal">#E0F2F1</color>
+    <color name="icon_bg_indigo">#EEF2FF</color>
+    <color name="icon_bg_purple">#EEF2FF</color>
+
+    <!-- Functional Feedback Colors -->
     <color name="color_correct">#10B981</color>
     <color name="color_correct_bg">#D1FAE5</color>
     <color name="color_incorrect">#EF4444</color>
     <color name="color_incorrect_bg">#FEE2E2</color>
     <color name="color_streak">#F59E0B</color>
-    <color name="color_accent_purple">#4F46E5</color>
+    <color name="color_accent_blue">#2563EB</color>
+    <color name="color_accent_purple">#2563EB</color>
     <color name="color_accent_teal">#0D9488</color>
+    <color name="color_accent_gold">#D97706</color>
 </resources>

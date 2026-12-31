@@ -2,7 +2,9 @@ package com.smit.frenzyaptitude;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
+import android.view.animation.OvershootInterpolator;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -43,6 +45,7 @@ public class ResultActivity extends AppCompatActivity {
         TextView tvTimeTaken = findViewById(R.id.tvTimeTaken);
         RecyclerView rvReview = findViewById(R.id.rvReview);
         Button btnHome = findViewById(R.id.btnHome);
+        View scoreContainer = findViewById(R.id.scoreContainer);
 
         // 3. Update Text
         if (tvScoreText != null) {
@@ -55,10 +58,24 @@ public class ResultActivity extends AppCompatActivity {
             tvTimeTaken.setText(String.format(Locale.getDefault(), "⏱ Total Time: %02d:%02d", min, sec));
         }
 
-        // 4. Update Circular Progress
+        // 4. Update Circular Progress & Celebration Animation
         if (scoreProgress != null && total > 0) {
             int percentage = (int) (((float) score / total) * 100);
             scoreProgress.setProgress(percentage);
+        }
+
+        if (scoreContainer != null) {
+            scoreContainer.setScaleX(0.5f);
+            scoreContainer.setScaleY(0.5f);
+            scoreContainer.setAlpha(0.2f);
+            scoreContainer.animate()
+                    .scaleX(1.0f)
+                    .scaleY(1.0f)
+                    .alpha(1.0f)
+                    .setDuration(500)
+                    .setInterpolator(new OvershootInterpolator(1.4f))
+                    .start();
+            scoreContainer.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
         }
 
         // 5. Setup Review RecyclerView
